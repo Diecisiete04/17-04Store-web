@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17/04 | Official Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">17/04 Store</div>
+        <ul class="nav-links">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#basics">Basics</a></li>
+            <li><a href="#designs">Diseños</a></li>
+            <li><a href="#customizer">Personalizar</a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="video-container">
+            <div class="scrolling-wrapper">
+                <div class="scroll-item">NUEVA COLECCIÓN</div>
+                <div class="scroll-item">OVERSIZE FIT</div>
+                <div class="scroll-item">ALGODON PEINADO 24.1</div>
+                <div class="scroll-item">STREETWEAR</div>
+            </div>
+            <video autoplay muted loop id="bg-video">
+                <source src="assets/tu-video-promo.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>ESTILO SIN LÍMITES</h1>
+                <a href="#designs" class="btn-primary">VER COLECCIÓN</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="basics" class="section-container">
+        <h2 class="section-title">ESSENTIALS / LISOS</h2>
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterBasics('all')">Todo</button>
+            <button class="tab-btn" onclick="filterBasics('remera')">Remeras</button>
+            <button class="tab-btn" onclick="filterBasics('buzo')">Buzos</button>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card" data-type="remera">
+                <div class="img-box"><img src="https://via.placeholder.com/400x500/eee/333?text=Remera+Oversize+Negra" alt="Remera"></div>
+                <div class="info">
+                    <h3>Remera Heavy Oversize</h3>
+                    <p class="price">$25.000</p>
+                    <button class="add-btn">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card" data-type="buzo">
+                <div class="img-box"><img src="https://via.placeholder.com/400x500/eee/333?text=Buzo+Boxy+Fit" alt="Buzo"></div>
+                <div class="info">
+                    <h3>Buzo Hoodie Regular</h3>
+                    <p class="price">$45.000</p>
+                    <button class="add-btn">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="designs" class="section-container dark-bg">
+        <h2 class="section-title text-white">COLECCIONES GRÁFICAS</h2>
+        <div class="tags-container">
+            <span class="tag">Artistas</span>
+            <span class="tag">Streetwear</span>
+            <span class="tag">Bélicos</span>
+            <span class="tag">JDM / Autos</span>
+            <span class="tag">Anime</span>
+            <span class="tag">Urban</span>
+            <span class="tag">Marcas (Bootleg)</span>
+            <span class="tag">Series</span>
+            <span class="tag">Parejas</span>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card dark-card">
+                <div class="img-box"><img src="https://via.placeholder.com/400x500/111/fff?text=Diseño+Travis" alt="Diseño"></div>
+                <div class="info">
+                    <h3>Cactus Jack Style</h3>
+                    <p class="price text-white">$28.000</p>
+                    <button class="add-btn white-btn">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card dark-card">
+                <div class="img-box"><img src="https://via.placeholder.com/400x500/111/fff?text=Diseño+Anime" alt="Diseño"></div>
+                <div class="info">
+                    <h3>Akira Tokyo</h3>
+                    <p class="price text-white">$28.000</p>
+                    <button class="add-btn white-btn">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="customizer" class="section-container">
+        <h2 class="section-title">CREATE YOUR OWN</h2>
+        <div class="customizer-wrapper">
+            
+            <div class="preview-area" id="preview-bg">
+                <img id="base-image" src="https://via.placeholder.com/600x600/ffffff/000000?text=Prenda+Base" alt="Base">
+                <img id="design-overlay" src="" alt="">
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <label>1. Elige Prenda</label>
+                    <select id="garment-select">
+                        <option value="remera-over">Remera Oversize</option>
+                        <option value="remera-reg">Remera Regular</option>
+                        <option value="buzo-over">Buzo Oversize</option>
+                        <option value="buzo-reg">Buzo Regular</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>2. Talle</label>
+                    <div class="size-options">
+                        <button class="size-btn">S</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn active">L</button>
+                        <button class="size-btn">XL</button>
+                        <button class="size-btn">XXL</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>3. Color</label>
+                    <div class="color-options">
+                        <div class="color-btn" style="background: white; border: 1px solid #ccc;" data-color="white" onclick="changeColor('white')"></div>
+                        <div class="color-btn" style="background: black;" data-color="black" onclick="changeColor('black')"></div>
+                        <div class="color-btn" style="background: #aa1111;" data-color="red" onclick="changeColor('red')"></div>
+                        <div class="color-btn" style="background: #1111aa;" data-color="blue" onclick="changeColor('blue')"></div>
+                        <div class="color-btn" style="background: #f5c0c0;" data-color="pink" onclick="changeColor('pink')"></div>
+                        <div class="color-btn" style="background: #f5f5dc;" data-color="beige" onclick="changeColor('beige')"></div>
+                        <div class="color-btn" style="background: #5d4037;" data-color="brown" onclick="changeColor('brown')"></div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>4. Sube tu Diseño</label>
+                    <input type="file" id="upload-design" accept="image/png, image/jpeg">
+                    <small>Se recomienda PNG sin fondo.</small>
+                </div>
+
+                <button class="btn-primary full-width" onclick="addToCartCustom()">AGREGAR AL CARRITO</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>AYUDA</h4>
+                <a href="#">Envíos</a>
+                <a href="#">Devoluciones</a>
+                <a href="#">Guía de Talles</a>
+            </div>
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+            </div>
+            <div class="footer-col">
+                <h4>SOCIAL</h4>
+                <div class="socials">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-tiktok"></i>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2025 17/04. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-header">
+            <h3>TU CARRITO</h3>
+            <span onclick="toggleCart()">X</span>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p>Tu carrito está vacío.</p>
+        </div>
+       <div class="cart-footer">
+    <button class="btn-primary" onclick="finalizarCompra()">FINALIZAR COMPRA EN WHATSAPP <i class="fab fa-whatsapp"></i></button>
+</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
